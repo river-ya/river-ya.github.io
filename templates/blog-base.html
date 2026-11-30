@@ -19,17 +19,19 @@
     const theme = localStorage.getItem('blog-theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
   } catch {}</script>
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
+  <link rel="stylesheet" href="/assets/cyber-ui.css?v=1">
   <link rel="stylesheet" href="/assets/crane.css">
   <script src="/assets/crane.js"></script>
   {% if article is defined %}<link rel="stylesheet" href="/assets/highlight.css">{% endif %}
   {% include 'partials/type-head.html' %}
   <script defer src="/assets/blog.js?v=6"></script>
+  <script defer src="/assets/particles.js?v=1"></script>
 </head>
 <body class="{{ 'single' if article is defined else 'listing' }}">
   <a class="skip" href="#main">{{ ui.skip }}</a>
-  <header>{% include 'partials/blog-nav.html' %}</header>
+  <header class="blog-header">{% include 'partials/blog-nav.html' %}</header>
   <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="blog-footer">© {{ year }} <a href="{{ U('/blog/') }}">River’s Log</a> · <a href="{{ U('/') }}">{{ ui.return_home }}</a></footer>
+  <footer class="blog-footer"><span class="footer-branch" aria-hidden="true">⎇ main</span> · © {{ year }} <a href="{{ U('/blog/') }}">River’s Log</a> · <a href="{{ U('/') }}">{{ ui.return_home }}</a></footer>
 </body>
 </html>

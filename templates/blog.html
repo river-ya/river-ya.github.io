@@ -1,7 +1,10 @@
 {% extends 'blog-base.html' %}
 {% from 'partials/post-meta.html' import metadata %}
 {% block content %}
-<h1 class="page-title">{{ title if blog_section=='category' else ui['blog_'+blog_section] }}</h1>
+<div class="page-head-block">
+  <span class="page-path-eyebrow" aria-hidden="true">~/river_ya{{ current_url }}</span>
+  <h1 class="page-title">{{ title if blog_section=='category' else ui['blog_'+blog_section] }}</h1>
+</div>
 
 {% if blog_section in ['posts','category'] %}
 <nav class="blog-categories" aria-label="{{ ui.category }}">
@@ -26,9 +29,19 @@
   <p id="blog-result-count" role="status" hidden></p>
   {% for post in posts %}
   <article class="post-card" data-blog-post data-tags="{{ post.tags|tojson|forceescape }}" data-summary="{{ post.summary }}">
-    <h2><a href="{{ article_url(post) }}{% if category %}?from={{ current_url }}{% endif %}" lang="{{ post.locale }}">{{ post.title }}</a></h2>
-    {{ metadata(post, ui) }}
-    {% if post.locale!=locale %}<small class="blog-language">{{ ui.blog_original }} · {{ post.locale }}</small>{% endif %}
+    <div class="post-card-main">
+      <h2><a href="{{ article_url(post) }}{% if category %}?from={{ current_url }}{% endif %}" lang="{{ post.locale }}">{{ post.title }}</a></h2>
+      {% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}
+      <div class="post-card-foot">
+        {{ metadata(post, ui) }}
+        {% if post.locale!=locale %}<small class="blog-language">{{ ui.blog_original }} · {{ post.locale }}</small>{% endif %}
+        {% if post.tags %}
+        <span class="card-tags" aria-hidden="true">
+          {% for t in post.tags[:3] %}<span class="card-tag">#{{ t }}</span>{% endfor %}
+        </span>
+        {% endif %}
+      </div>
+    </div>
   </article>
   {% else %}
     {% if blog_section=='posts' %}
@@ -54,7 +67,7 @@
 {% elif blog_section=='tags' %}
   <div class="tags">
   {% for tag,count in tag_counts.items() %}
-    <a href="{{ U('/blog/') }}?tag={{ tag|urlencode }}#posts">{{ tag }} <sup>{{ count }}</sup></a>
+    <a href="{{ U('/blog/') }}?tag={{ tag|urlencode }}#posts"><span aria-hidden="true">#</span>{{ tag }} <sup>{{ count }}</sup></a>
   {% else %}<p class="muted">{{ ui.blog_no_tags }}</p>{% endfor %}
   </div>
 {% endif %}

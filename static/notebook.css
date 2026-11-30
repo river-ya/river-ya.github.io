@@ -1,27 +1,27 @@
 /* Personal site: ink, paper edges and annotated directory listings. */
 :root {
-  --bg: #191a18;
-  --surface: #20211e;
-  --raised: #282923;
-  --text: #f1ecde;
-  --muted: #c1bdb1;
-  --faint: #a7a497;
-  --line: #47483f;
-  --accent: #ffab81;
-  --accent-ink: #241810;
-  --header: rgba(25,26,24,.97);
+  --bg: #111518;
+  --surface: #181e24;
+  --raised: #202830;
+  --text: #eef2f5;
+  --muted: #aab6c2;
+  --faint: #7f8d9b;
+  --line: #2b3642;
+  --accent: #5eead4;
+  --accent-ink: #08221e;
+  --header: rgba(17, 21, 24, 0.84);
 }
 :root[data-theme="light"] {
-  --bg: #f7f4eb;
-  --surface: #f2efe5;
-  --raised: #eae6d8;
-  --text: #25271f;
-  --muted: #515448;
-  --faint: #626456;
-  --line: #c9c9b9;
-  --accent: #983e27;
-  --accent-ink: #fff8ec;
-  --header: rgba(247,244,235,.97);
+  --bg: #f5f8f7;
+  --surface: #ffffff;
+  --raised: #eaf1ef;
+  --text: #18262c;
+  --muted: #495d66;
+  --faint: #647881;
+  --line: #cbd9d5;
+  --accent: #0d7a5f;
+  --accent-ink: #ffffff;
+  --header: rgba(245, 248, 247, 0.88);
 }
 .site-header .brand, .footer-name { font: italic 600 26px/1 var(--editorial); letter-spacing: -.055em; }
 .site-header .brand { gap: 8px; }

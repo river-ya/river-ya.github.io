@@ -1,14 +1,23 @@
 {% extends 'base.html' %}
-{% block head %}<link rel="stylesheet" href="/assets/notes-dock.css?v=3">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/notes-dock.css?v=4">{% endblock %}
 {% block content %}
 <div class="desk">
   <section class="hero desk-intro">
+    <div class="dev-status-bar">
+      <span class="status-pill"><i class="status-dot" aria-hidden="true"></i>{{ ui.status_online }}</span>
+      <span class="dev-branch" aria-hidden="true">⎇ main</span>
+      <span class="dev-clock" data-dev-clock aria-hidden="true"></span>
+    </div>
     <div class="hero-copy">
       <h1>{{ L(profile.name) }}</h1>
       <nav class="desk-links" aria-label="{{ ui.nav_label }}">
         <a href="{{ U('/blog/') }}">{{ ui.blog }} <span aria-hidden="true">↗</span></a>
         <a href="{{ U('/terminal/') }}">{{ ui.terminal_nav }} <span aria-hidden="true">&gt;_</span></a>
       </nav>
+    </div>
+    <div class="hero-meta-strip">
+      <p class="hero-tagline"><span class="prompt-sigil" aria-hidden="true">~/workspace $</span> <span>{{ ui.focus }}</span><span class="cursor-blink" aria-hidden="true"></span></p>
+      <button type="button" class="cmd-chip search-open" aria-label="{{ ui.search_label }}"><span>{{ ui.quick_search }}</span><kbd>/</kbd></button>
     </div>
   </section>
   {% if updates %}
@@ -20,7 +29,10 @@
       <li>
         <a href="{{ article_url(post) }}">
           <span class="update-title" lang="{{ post.locale }}">{{ post.title }}</span>
-          <time datetime="{{ date }}">{{ date }}</time>
+          <span class="update-meta-right">
+            {% if post.tags %}<span class="update-tag">{{ post.tags[0] }}</span>{% endif %}
+            <time datetime="{{ date }}">{{ date }}</time>
+          </span>
         </a>
       </li>
       {% endfor %}
@@ -28,5 +40,77 @@
   </section>
   {% endif %}
   {% include 'partials/notes-dock.html' %}
+  <section class="dev-workbench" data-workbench aria-label="{{ ui.workbench_label }}">
+    <div class="wb-header">
+      <span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="wb-tabs" role="tablist">
+        <button type="button" class="wb-tab" role="tab" data-lab-tab="neofetch" aria-selected="true">{{ ui.wb_neofetch }}</button>
+        <button type="button" class="wb-tab" role="tab" data-lab-tab="diffusion" aria-selected="false">{{ ui.wb_diffusion }}</button>
+        <button type="button" class="wb-tab" role="tab" data-lab-tab="bsearch" aria-selected="false">{{ ui.wb_bsearch }}</button>
+      </div>
+    </div>
+    <div class="wb-body">
+      <div data-lab-panel="neofetch">
+        <div class="neofetch-grid">
+          <pre class="neofetch-glyph" aria-hidden="true">   ╭───────────╮
+   │  λ  ∇  ∑  │
+   │ ──┼──┼──  │
+   │  r_ya://  │
+   ╰───────────╯</pre>
+          <div>
+            <ul class="neofetch-kv">
+              <li><span class="nf-key">host</span><span class="nf-sep">:</span><span class="nf-val">river-ya.github.io</span></li>
+              <li><span class="nf-key">stack</span><span class="nf-sep">:</span><span class="nf-val">Python · C++ · PyTorch · Linux</span></li>
+              <li><span class="nf-key">corpus</span><span class="nf-sep">:</span><span class="nf-val">{{ published_count }} {{ ui.entry_unit }} · {{ nodes|length }} {{ ui.nodes }} · {{ topics|length }} {{ ui.shelf_algorithms }}</span></li>
+              <li><span class="nf-key">palette</span><span class="nf-sep">:</span><span class="nf-palette" aria-hidden="true"><i style="background:#5eead4"></i><i style="background:#ffab81"></i><i style="background:#a78bfa"></i><i style="background:#60a5fa"></i></span></li>
+            </ul>
+            <div class="nf-chips">
+              <a href="{{ U(blog_category('ai')) }}">/ai</a>
+              <a href="{{ U(blog_category('computer-vision')) }}">/cv</a>
+              <a href="{{ U(blog_category('algorithms')) }}">/algorithms</a>
+              <a href="{{ U(blog_category('infra')) }}">/infra</a>
+              <a href="{{ U('/terminal/') }}">/terminal &gt;_</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-lab-panel="diffusion" hidden>
+        <div class="lab-toolbar">
+          <div class="lab-metrics">
+            <span>step t = <b data-diff-step>1000</b></span>
+            <span>SNR = <b data-diff-snr>-6.0 dB</b></span>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="lab-btn" data-diff-shape="infinity" aria-pressed="true">∞</button>
+            <button type="button" class="lab-btn" data-diff-shape="code" aria-pressed="false">&lt;/&gt;</button>
+            <button type="button" class="lab-btn" data-diff-shape="ring" aria-pressed="false">◎</button>
+            <button type="button" class="lab-btn" data-diff-resample>↻ {{ ui.wb_resample }}</button>
+          </div>
+        </div>
+        <div class="diffusion-stage">
+          <canvas class="diffusion-canvas" data-diffusion-canvas></canvas>
+        </div>
+        {% set diff_posts = preferred_articles(locale) | selectattr('translationKey', 'equalto', 'diffusion-demo') | list %}
+        <p class="lab-caption">
+          <span>{{ ui.wb_diff_note }}</span>
+          <a href="{{ article_url(diff_posts[0]) if diff_posts else U('/knowledge/nodes/ddpm/') }}">{{ ui.wb_open_diffusion }}</a>
+        </p>
+      </div>
+      <div data-lab-panel="bsearch" hidden>
+        <div class="lab-toolbar">
+          <div class="bsearch-code"><code>mid = L + ((R - L) &gt;&gt; 1);</code> · <span data-bs-trace></span></div>
+          <div class="lab-actions">
+            <button type="button" class="lab-btn" data-bs-step>▶ {{ ui.wb_step }}</button>
+            <button type="button" class="lab-btn" data-bs-reset>⇄ {{ ui.wb_next_target }}</button>
+          </div>
+        </div>
+        <div class="bsearch-cells" data-bs-grid></div>
+        <p class="lab-caption">
+          <span>sorted: [3, 8, 14, 19, 23, 31, 42, 56]</span>
+          <a href="{{ U('/knowledge/algorithms/binary-search/') }}">{{ ui.wb_open_bsearch }}</a>
+        </p>
+      </div>
+    </div>
+  </section>
 </div>
 {% endblock %}

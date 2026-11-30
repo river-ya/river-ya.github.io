@@ -118,11 +118,13 @@ def terminal_catalog(locale, posts, groups):
 
 
 def code_highlight(code,lang,*args):
+    clean_lang = re.sub(r'[^a-zA-Z0-9_+#.-]', '', (lang or '').strip())
     try:
-        formatted = highlight(code, get_lexer_by_name(lang or 'text'), HtmlFormatter(nowrap=True))
+        formatted = highlight(code, get_lexer_by_name(clean_lang or 'text'), HtmlFormatter(nowrap=True))
     except Exception:
         formatted = html.escape(code)
-    return '<pre class="highlight"><code>'+formatted+'</code></pre>'
+    attr = f' data-lang="{clean_lang}"' if clean_lang else ''
+    return f'<pre class="highlight"{attr}><code>{formatted}</code></pre>'
 def render_math(latex, options):
     return convert(latex, display='block' if options['display_mode'] else 'inline')
 

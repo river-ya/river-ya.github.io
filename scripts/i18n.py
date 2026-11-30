@@ -104,5 +104,18 @@ PAIRS={
 'generation':('生成建模','Generative modeling'),'geometry':('几何重建','Geometry'),'neural-rendering':('神经渲染','Neural rendering'),
 'latent-dynamics':('潜空间动力学','Latent dynamics'),'planning':('行动与规划','Planning'),'interactive-environments':('交互环境','Interactive environments'),
 'learning_status':('学习中','Learning'),'practiced':('已实践','Practiced'),'independent':('可独立应用','Independent use'),'current_topics':('正在探索','Currently exploring'),
+'particles_toggle':('切换动态效果','Toggle particle background'),
+'status_online':('ONLINE · 知识工作区运行中','ONLINE · Workspace ready'),
+'quick_search':('全站搜索','Quick search'),
+'workbench_label':('开发者交互实验台','Developer interactive workbench'),
+'wb_neofetch':('neofetch.sh','neofetch.sh'),
+'wb_diffusion':('diffusion.py','diffusion.py'),
+'wb_bsearch':('bsearch.cpp','bsearch.cpp'),
+'wb_resample':('重新采样','Resample'),
+'wb_diff_note':('从高斯噪声逐步去噪还原到目标流形','Iterative denoising from Gaussian noise to manifold'),
+'wb_open_diffusion':('阅读复现笔记 ↗','Read Diffusion note ↗'),
+'wb_step':('单步执行','Step'),
+'wb_next_target':('切换目标','Switch target'),
+'wb_open_bsearch':('查看二分专题 ↗','Open binary search note ↗'),
 }
 UI={locale:{key:pair[i] for key,pair in PAIRS.items()} for i,locale in enumerate(('zh-CN','en'))}

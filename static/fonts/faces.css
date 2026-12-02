@@ -6,3 +6,4 @@
 @font-face { font-family: "Notebook Times"; src: url("./tinos-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Notebook Times"; src: url("./tinos-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Notebook Times"; src: url("./tinos-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Pixel Blocks"; src: url("./pixel-blocks.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; unicode-range: U+0020,U+2580,U+2584,U+2588; }

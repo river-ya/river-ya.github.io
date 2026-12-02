@@ -210,7 +210,21 @@
         cursor.remove();remote=true;intro.dataset.stage='welcome';
         output('Connection established.', 'shell-user');
         const banner=append(script,'','shell-login-banner');
-        append(banner,$('#nailong-art').content.textContent.trimEnd(),'shell-pixel-art');
+        const art=append(banner,$('#nailong-art').content.textContent.trimEnd(),'shell-pixel-art');
+        const fitArt=()=>{
+          if(!art.isConnected)return;
+          art.style.transform='';art.style.marginBottom='';art.style.marginLeft='';
+          const avail=banner.clientWidth,naturalW=art.scrollWidth,naturalH=art.offsetHeight;
+          if(avail>0&&naturalW>avail){
+            const scale=avail/naturalW;
+            art.style.transformOrigin='top left';
+            art.style.transform=`scale(${scale.toFixed(4)})`;
+            art.style.marginLeft='0';
+            art.style.marginBottom=`-${(naturalH*(1-scale)).toFixed(1)}px`;
+          }
+        };
+        fitArt();
+        document.fonts?.ready?.then(fitArt);
         append(banner,ui.ssh_welcome,'shell-welcome');
         // Leave time to enjoy the login banner before typing the next command.
         later(()=>typeCommand('clear',()=>{

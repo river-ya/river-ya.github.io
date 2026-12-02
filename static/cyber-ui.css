@@ -106,32 +106,32 @@ main, .site-header, .site-footer, header, .blog-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 16px;
+  gap: 10px 16px;
+  margin-bottom: 18px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--muted);
 }
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 10px;
+  gap: 8px;
+  padding: 4px 13px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   backdrop-filter: blur(8px);
   color: var(--text);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.02em;
 }
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #34d399;
-  box-shadow: 0 0 8px #34d399;
+  box-shadow: 0 0 9px #34d399;
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 @keyframes pulse-dot {
@@ -142,17 +142,17 @@ main, .site-header, .site-footer, header, .blog-footer {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
-  border-radius: 5px;
+  padding: 3px 10px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 75%, transparent);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12.5px;
 }
 .dev-clock {
   color: var(--faint);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 
 .hero-meta-strip {
@@ -160,20 +160,20 @@ main, .site-header, .site-footer, header, .blog-footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  margin-top: 18px;
-  padding-top: 14px;
+  gap: 12px 18px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent);
 }
 .hero-tagline {
   margin: 0;
   font-family: var(--mono);
-  font-size: clamp(11px, 1.1vw, 13px);
+  font-size: clamp(13px, 1.25vw, 15.5px);
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 .hero-tagline .prompt-sigil {
@@ -182,8 +182,8 @@ main, .site-header, .site-footer, header, .blog-footer {
 }
 .hero-tagline .cursor-blink {
   display: inline-block;
-  width: 7px;
-  height: 1.05em;
+  width: 8px;
+  height: 1.08em;
   vertical-align: -0.15em;
   background: var(--accent);
   opacity: 0.85;
@@ -195,13 +195,13 @@ main, .site-header, .site-footer, header, .blog-footer {
 .cmd-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px;
-  border-radius: 7px;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 84%, transparent);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
@@ -213,8 +213,8 @@ main, .site-header, .site-footer, header, .blog-footer {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 .cmd-chip kbd {
-  padding: 1px 5px;
-  font-size: 10px;
+  padding: 2px 6px;
+  font-size: 11px;
   border-radius: 4px;
   background: var(--raised);
   color: var(--accent);
@@ -225,11 +225,11 @@ main, .site-header, .site-footer, header, .blog-footer {
 .dev-workbench {
   grid-column: 1;
   min-width: 0;
-  margin-top: clamp(24px, 4vw, 40px);
+  margin-top: clamp(28px, 4vw, 44px);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background:
-    radial-gradient(420px circle at var(--spot-x, -999px) var(--spot-y, -999px), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(500px circle at var(--spot-x, -999px) var(--spot-y, -999px), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
     color-mix(in srgb, var(--surface) 86%, transparent);
   backdrop-filter: blur(14px);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -243,21 +243,21 @@ main, .site-header, .site-footer, header, .blog-footer {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 9px 14px;
+  gap: 10px 14px;
+  padding: 12px 18px;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--raised) 82%, transparent);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 .wb-dots {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 .wb-dots i {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   display: inline-block;
 }
@@ -268,17 +268,17 @@ main, .site-header, .site-footer, header, .blog-footer {
 .wb-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
 }
 .wb-tab {
-  padding: 4px 9px;
-  border-radius: 6px;
+  padding: 6px 13px;
+  border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.3;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
@@ -294,10 +294,10 @@ main, .site-header, .site-footer, header, .blog-footer {
 }
 
 .wb-body {
-  padding: clamp(12px, 2vw, 20px);
+  padding: clamp(16px, 2.4vw, 28px);
   font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.75;
   min-width: 0;
 }
 
@@ -305,18 +305,18 @@ main, .site-header, .site-footer, header, .blog-footer {
 .neofetch-grid {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px 24px;
+  gap: 20px 28px;
   align-items: center;
 }
 .neofetch-glyph {
   margin: 0;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: 16px 20px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   color: var(--accent);
-  font-size: 11px;
-  line-height: 1.28;
+  font-size: 13px;
+  line-height: 1.32;
   white-space: pre;
   user-select: none;
 }
@@ -325,14 +325,14 @@ main, .site-header, .site-footer, header, .blog-footer {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 5px;
+  gap: 7px;
   min-width: 0;
 }
 .neofetch-kv li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 8px;
+  gap: 5px 9px;
   overflow-wrap: anywhere;
 }
 .nf-key {
@@ -351,16 +351,16 @@ main, .site-header, .site-footer, header, .blog-footer {
 .nf-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 12px;
 }
 .nf-chips a {
-  padding: 2px 8px;
-  border-radius: 5px;
+  padding: 4px 12px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   transition: border-color 0.16s ease, color 0.16s ease;
 }
 .nf-chips a:hover {
@@ -369,13 +369,13 @@ main, .site-header, .site-footer, header, .blog-footer {
 }
 .nf-palette {
   display: inline-flex;
-  gap: 5px;
+  gap: 6px;
   margin-left: 4px;
   vertical-align: middle;
 }
 .nf-palette i {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   display: inline-block;
 }
@@ -386,14 +386,14 @@ main, .site-header, .site-footer, header, .blog-footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  margin-bottom: 10px;
+  gap: 10px 14px;
+  margin-bottom: 12px;
 }
 .lab-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 11px;
+  gap: 10px 18px;
+  font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -404,13 +404,13 @@ main, .site-header, .site-footer, header, .blog-footer {
 .lab-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 .lab-btn {
-  padding: 3px 9px;
-  font-size: 11px;
+  padding: 5px 12px;
+  font-size: 12.5px;
   font-family: var(--mono);
-  border-radius: 5px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--text);
@@ -424,8 +424,8 @@ main, .site-header, .site-footer, header, .blog-footer {
 .diffusion-stage {
   position: relative;
   width: 100%;
-  height: 156px;
-  border-radius: 9px;
+  height: 210px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   overflow: hidden;
@@ -436,12 +436,12 @@ main, .site-header, .site-footer, header, .blog-footer {
   height: 100%;
 }
 .lab-caption {
-  margin: 9px 0 0;
+  margin: 12px 0 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 12px;
-  font-size: 11px;
+  gap: 8px 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 .lab-caption a {
@@ -454,21 +454,21 @@ main, .site-header, .site-footer, header, .blog-footer {
 .bsearch-cells {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 5px;
-  margin: 10px 0;
+  gap: 8px;
+  margin: 14px 0;
 }
 .bs-cell {
-  padding: 7px 2px;
-  border-radius: 6px;
+  padding: 11px 4px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   text-align: center;
-  font-size: 11px;
+  font-size: 14px;
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
 }
 .bs-cell small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--faint);
 }
 .bs-cell.is-out {
@@ -494,12 +494,12 @@ main, .site-header, .site-footer, header, .blog-footer {
   color: #047857;
 }
 .bsearch-code {
-  padding: 8px 11px;
-  border-radius: 7px;
+  padding: 10px 14px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   overflow-x: auto;
   white-space: nowrap;
 }
@@ -587,7 +587,7 @@ main, .site-header, .site-footer, header, .blog-footer {
   align-items: center;
   gap: 8px 14px;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--faint, var(--muted));
 }
 .footer-telemetry .branch-chip {
@@ -614,11 +614,14 @@ main, .site-header, .site-footer, header, .blog-footer {
     display: none;
   }
   .wb-tab {
-    padding: 4px 7px;
-    font-size: 10.5px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .wb-body {
+    font-size: 12.5px;
   }
   .diffusion-stage {
-    height: 132px;
+    height: 146px;
   }
   .hero-meta-strip .cmd-chip {
     display: none;

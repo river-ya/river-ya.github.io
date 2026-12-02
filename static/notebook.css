@@ -23,14 +23,14 @@
   --accent-ink: #ffffff;
   --header: rgba(245, 248, 247, 0.88);
 }
-.site-header .brand, .footer-name { font: italic 600 26px/1 var(--editorial); letter-spacing: -.055em; }
-.site-header .brand { gap: 8px; }
-.site-header .brand-mark { height: 22px; width: 22px; border: 0; border-radius: 1px; color: var(--bg); background: var(--accent); font: italic bold 22px/1 var(--editorial); }
+.site-header .brand, .footer-name { font: italic 600 28px/1 var(--editorial); letter-spacing: -.05em; }
+.site-header .brand { gap: 10px; }
+.site-header .brand-mark { height: 26px; width: 26px; border: 0; border-radius: 4px; color: var(--bg); background: var(--accent); font: italic bold 22px/1 var(--editorial); }
 .brand-dot { color: inherit; }
 .main-nav a, .header-tools, .breadcrumbs { font-family: var(--editorial); }
-.main-nav a { font-size: 16px; }
-.header-inner { min-height: 64px; }
-.main-nav { height: 64px; }
+.main-nav a { font-size: 17px; }
+.header-inner { min-height: 74px; }
+.main-nav { height: 74px; }
 .button { border-radius: 2px; }
 .site-footer { border-top: 2px solid var(--line); }
 .site-footer p { font-size: 15px; }

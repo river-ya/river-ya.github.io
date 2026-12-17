@@ -1,6 +1,6 @@
 # 一维动态规划
 
-任何一个动态规划问题都一定对应着一个有重复调用行为的递归
+任何一个动态规划问题都一定对应着一个**有重复调用行为的递归**
 
 但不是任何递归问题都适合改动态规划
 
@@ -167,6 +167,50 @@ public:
         return dp[0];
     }
 };
+
+//思考：为什么下面这个是错误的
+class Solution{
+public:
+	// 找出最低消费
+	int durations[3] = {1, 7, 30};
+	int mincostTickets(vector<int>& days, vector<int>& costs) {
+        // dp[i] : 从days[0,i]所需的最低消费
+        int n = days.size();
+		vector<int> dp(n+1, INT_MAX); // 之后要取最小值，所以必须设置成max
+		dp[0] = 0;
+		for (int i = 1; i<=n;i++){
+			for(int k = 0; k < 3; k++){
+				int j = i;
+				// 找到期后下一个的起点j
+				while (j >= 1 && days[i] - durations[k] <= days[j]) j--;
+				dp[i] = min(dp[j] + costs[k], dp[i]);
+			}
+		}
+		return dp[n];
+    }
+};
+//由于表示的是从[0,i]的最低消费，而days是从0开始存储的，所以会有不对应的情况，days[0]表示的是第一天的旅行时间，但是dp[0]表示不旅行；同时，小于等于也是不对的，会多覆盖一天
+// 需改为
+class Solution{
+public:
+	// 找出最低消费
+	int durations[3] = {1, 7, 30};
+	int mincostTickets(vector<int>& days, vector<int>& costs) {
+        // dp[i] : 从days[0,i]所需的最低消费
+        int n = days.size();
+		vector<int> dp(n+1, INT_MAX); // 之后要取最小值，所以必须设置成max
+		dp[0] = 0;
+		for (int i = 1; i<=n;i++){
+			for(int k = 0; k < 3; k++){
+				int j = i;
+				// 找到期后下一个的起点j
+				while (j >= 1 && days[i - 1] - durations[k] < days[j - 1]) j--;
+				dp[i] = min(dp[j] + costs[k], dp[i]);
+			}
+		}
+		return dp[n];
+    }
+};
 ```
 
 ## [leetcode No.91 解码方法](https://leetcode.cn/problems/decode-ways/)
@@ -300,6 +344,40 @@ public:
             }
         }
         return dp[0];
+    }
+};
+//重新写了一版
+class Solution{
+public:
+	// 算解码方法总数
+	int numDecodings(string s) {
+        // dp[i...] 有多少解码方法
+        //字符串比较特殊啊，第i个字符之后有多少种解码方法
+        // "11106"
+        int n = s.size();
+        if (n == 1){
+            return (s[0] == '0') ? 0 : 1;
+        }
+		vector<int> dp(n+2, 0);
+		dp[n] = 1;
+		dp[n+1] = 0;
+		for (int i = n-1;i>=0;i--){
+			if (s[i] >= '3' && s[i] <= '9'){
+				dp[i] += dp[i+1];
+			}
+			else if(s[i] == '1'){
+				dp[i] += dp[i+1] + dp[i+2];
+			}
+			else if (s[i] == '2'){
+				if(s[i+1] >= '0' && s[i+1] <= '6'){ //这里用了c++11的特性，s[n] = '\0';不会越界
+					dp[i] += dp[i+1] + dp[i+2];
+				}
+				else{
+					dp[i] += dp[i+1];
+				}
+			}
+		}
+		return dp[0];
     }
 };
 ```
@@ -527,6 +605,53 @@ public:
         return next;
     }
 };
+//又写一版
+using ll = long long;
+const ll mod = 1000000007;
+class Solution {
+public:
+    int numDecodings(string s) {
+        int n = s.size();
+        vector<ll> dp(n+2, 0);
+        dp[n+1] = 0;
+        dp[n] = 1;
+        for (int i = n - 1;i>=0;i--){
+        	if(s[i]>='3' && s[i] <= '9'){
+        		dp[i] = dp[i+1];
+			}
+			else if(s[i] == '1'){
+				dp[i] = (dp[i+1] + (s[i+1] == '*' ? 9 : 1) * dp[i+2] ) % mod;
+			}
+			else if(s[i] == '2'){
+				if (s[i+1] >= '0' && s[i+1] <= '6'){
+					dp[i] = (dp[i+1] + dp[i+2] ) % mod ;
+				}
+				else if (s[i+1] == '*'){
+					dp[i] = (dp[i+1] + 6 * dp[i+2] ) % mod;
+				}
+				else{
+					dp[i] = dp[i+1];
+				}
+			}
+			else if(s[i] == '*'){
+				dp[i] = 9  * dp[i+1] % mod;
+				if (s[i+1] >= '1' && s[i+1] <= '6'){
+					dp[i] = ( dp[i] + 2 * dp[i+2] ) % mod;
+				}
+				else if(s[i+1] == '*'){
+					dp[i] =(dp[i] +  15 * dp[i+2] ) % mod;
+				}
+				else if (s[i+1] == '0'){
+					dp[i] = 2 * dp[i+2];
+				}
+				else{
+					dp[i] =( dp[i] + dp[i+2] ) % mod;
+				}
+			}
+		}
+		return dp[0];
+    }
+};
 ```
 
 ## [leetcode No.264 丑数 II](https://leetcode.cn/problems/ugly-number-ii/)
@@ -619,6 +744,50 @@ public:
             dp[i] = cur;
         }
         return dp[n];
+    }
+};
+//重写的
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    int nthUglyNumber(int n) {
+        vector<int> dp(n+1, 0);
+        dp[1] = 1;
+        int p2 = 1, p3 = 1, p5 = 1;
+        for (int i = 2; i<=n;i++){
+        	if(dp[p2] * 2 <= dp[p3] * 3 && dp[p2] * 2 <= dp[p5] * 5){
+        		dp[i] = dp[p2] * 2;
+        		if (dp[i] == dp[p3] * 3){
+        			p3++;
+				}
+				if(dp[i] == dp[p5] * 5){
+					p5++;
+				}
+        		p2++;
+			}
+			else if(dp[p3] * 3 <= dp[p2] * 2 && dp[p3] * 3 <= dp[p5] * 5){
+        		dp[i] = dp[p3] * 3;
+        		if (dp[i] == dp[p2] * 2){
+        			p2++;
+				}
+				if(dp[i] == dp[p5] * 5){
+					p5++;
+				}
+        		p3++;
+			}
+			else if(dp[p5] * 5 <= dp[p2] * 2 && dp[p5] * 5 <=dp[p3] * 3 ){
+        		dp[i] = dp[p5] * 5;
+        		if (dp[i] == dp[p2] * 2){
+        			p2++;
+				}
+				if(dp[i] == dp[p3] * 3){
+					p3++;
+				}
+        		p5++;
+			}
+		}
+		return dp[n];
     }
 };
 ```
@@ -743,6 +912,43 @@ public:
         for (int i = 0;i<n;i++){
             ans = max(ans, dp[i]);
         }
+		return ans;
+    }
+};
+//重写
+class Solution {
+public:
+    int longestValidParentheses(string s) {
+        int n = s.size();
+        if(s == ""){
+            return 0;
+        }
+        vector<int> dp(n+2, 0);
+        // dp[i] 表示的是从当前第i位出发最长的子串长度，最后答案是需要取max（dp[i]）
+        for (int i = n - 1; i>=0;i--){
+        	if (s[i] == '('){
+        		if (s[i+1] == ')'){
+        			dp[i] = 2 + dp[i+2];
+				}
+				else{
+					if (dp[i+1] == 0){
+						continue;
+					}
+					else{
+						if (s[i + 1 + dp[i+1]] == ')'){
+							dp[i] = 2 + dp[i+1] + dp[i+2+dp[i+1]];
+						}
+						else{
+							continue;
+						}
+					}
+				}
+			}
+		}
+		int ans = -1;
+		for (int i = 0;i<n;i++){
+			ans = max(ans, dp[i]);
+		}
 		return ans;
     }
 };
@@ -1236,6 +1442,7 @@ public:
 		return f1(text1, text2, n-1, m-1);
     }
 };
+// 字符串中对于dp下标认为是前缀长度
 class Solution {
 public:
 	// s1[前缀长度为len1] 对应s2[前缀长度为len2] 最长公共子序列
@@ -1381,7 +1588,7 @@ public:
 - `s` 仅由小写英文字母组成
 
 ```cpp
-//翻转字符串后和lcs同一个题
+//翻转字符串后和最长公共子序列是同一个题
 class Solution {
 public:
     int longestPalindromeSubseq(string s) {
@@ -1405,6 +1612,31 @@ public:
 		return dp[n];
     }
 };
+// 对于滚动数组，掌握2行滚动数组的写法
+class Solution {
+public:
+    int longestPalindromeSubseq(string s) {
+        string s1 =s;
+        string s2(s.rbegin(), s.rend());
+        int n = s.size();
+        vector<vector<int>> dp(2, vector<int> (n+1, 0));
+        for (int len1 = 1; len1 <= n;len1++){
+        	int cur = len1 % 2; // cur就是这次需要更新的位置
+        	int pre = (len1 + 1) % 2;
+        	for (int len2 = 1;len2 <= n;len2++){
+        		if (s1[len1 - 1] == s2[len2 - 1]){
+        			dp[cur][len2] = 1 + dp[pre][len2 - 1];
+				}
+				else{
+					dp[cur][len2] = max(dp[cur][len2 - 1], dp[pre][len2]);
+				}
+			}
+		}
+		return dp[n % 2][n]; // 返回最后更新的位置，相当于len1退出循环时的值 % 2
+    }
+};
+
+
 //有点像区间dp
 //暴力方法
 class Solution {
@@ -1537,6 +1769,31 @@ public:
 		return dp[n-1];
     }
 };
+//滚动数组
+class Solution {
+public:
+    int longestPalindromeSubseq(string s) {
+        int n = s.size();
+        vector<vector<int>> dp(2, vector<int>(n, -1));
+        for (int l = n - 1; l >= 0; l--) {
+            int cur = l % 2;
+            int pre = (l + 1) % 2;
+            dp[cur][l] = 1;
+            if (l + 1 < n) {
+                dp[cur][l+1] = s[l] == s[l+1] ? 2 : 1;
+            }
+            for (int r = l + 2; r < n; r++) {
+                if (s[l] == s[r]) {
+                    dp[cur][r] = dp[pre][r-1] + 2;
+                }
+                else {
+                    dp[cur][r] = max(dp[pre][r], dp[cur][r-1]);
+                }
+            }
+        }
+        return dp[0][n-1];
+    }
+};
 ```
 
 ## [nowcode 二叉树](https://www.nowcoder.com/questionTerminal/aaefe5896cce4204b276e213e725f3ea)
@@ -1651,6 +1908,29 @@ int main(){
 		}
 	}
 	cout << dp1[n];
+}
+// 滚动数组
+#include<bits/stdc++.h>
+using namespace std;
+#define mod 1000000007
+using ll = long long;
+int n, m;
+int main(){
+    cin >> n >> m;
+    vector<vector<ll>> dp(2, vector<ll>(n + 1, 0));
+    dp[0][0] = dp[1][0] = 1;
+    for (int height = 1; height <= m; height++){
+        int cur = height % 2;
+        int pre = (height - 1) % 2;
+        for (int num = 1; num <= n; num++){
+            dp[cur][num] = 0;
+            for (int k = 0; k < num; k++){
+                dp[cur][num] = (dp[cur][num] +
+                    dp[pre][k] * dp[pre][num-k-1] % mod) % mod;
+            }
+        }
+    }
+    cout << dp[m % 2][n];
 }
 ```
 

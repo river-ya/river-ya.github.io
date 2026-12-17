@@ -55,7 +55,7 @@
       <details open>
         <summary>{{ ui.toc }}</summary>
         {% if not published_note %}<a href="#course-source">{{ ui.original_course }}</a>{% endif %}
-        {% for h in toc %}<a href="#{{ h.id }}">{{ h.title }}</a>{% endfor %}
+        {% for h in toc %}<a class="toc-d{{ h.depth }}" href="#{{ h.id }}">{{ h.title }}</a>{% endfor %}
         {% if not body %}<a href="#note">{{ ui.notes }}</a>{% endif %}
       </details>
     </aside>

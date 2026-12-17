@@ -136,8 +136,10 @@ def markdown_file(file):
     path=(ROOT/file).resolve()
     if not path.is_relative_to(ROOT/'content'):raise ValueError('Content file must be under content/')
     text=path.read_text();tokens=MD.parse(text);toc=[];counts=defaultdict(int)
+    orig_levels={i:int(t.tag[1]) for i,t in enumerate(tokens) if t.type=='heading_open'}
+    min_level=min(orig_levels.values()) if orig_levels else 2
     # The page title owns h1; pasted Markdown with a title must not create a second h1.
-    if any(t.type=='heading_open' and t.tag=='h1' for t in tokens):
+    if any(level==1 for level in orig_levels.values()):
         for t in tokens:
             if t.type in ['heading_open','heading_close']:t.tag='h'+str(min(6,int(t.tag[1])+1))
     for i,token in enumerate(tokens):
@@ -148,7 +150,9 @@ def markdown_file(file):
             slug=re.sub(r'[^\w\-]+','-',label.lower()).strip('-') or 'section'
             counts[slug]+=1
             if counts[slug]>1:slug+='-'+str(counts[slug])
-            token.attrSet('id',slug);toc.append({'id':slug,'title':label})
+            token.attrSet('id',slug)
+            depth=min(6,orig_levels[i]-min_level+1)
+            toc.append({'id':slug,'title':label,'level':orig_levels[i],'depth':depth})
     return Markup(MD.renderer.render(tokens,MD.options,{})),toc
 
 def main():

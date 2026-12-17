@@ -14,7 +14,7 @@
   </header>
   {% if toc %}
   <details class="toc" open><summary>{{ ui.toc }}</summary>
-    <ul>{% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul>
+    <ul class="toc-list">{% for heading in toc %}<li class="toc-d{{ heading.depth }}" data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul>
   </details>
   {% endif %}
   <div class="prose" data-terminal-text>{{ body }}

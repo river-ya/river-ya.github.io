@@ -89,5 +89,22 @@
       "学习笔记"
     ],
     "file": "content/zuoshen-notes.zh.md"
+  },
+  {
+    "slug": "p1228-carpet-tiling",
+    "translationKey": "p1228-carpet-tiling",
+    "locale": "zh-CN",
+    "title": "P1228 地毯填补问题",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-17",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "分治",
+      "递归"
+    ],
+    "file": "content/p1228-carpet-tiling.zh.md"
   }
 ]

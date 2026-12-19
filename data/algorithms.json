@@ -860,7 +860,7 @@
       "从递归到动态规划",
       "From recursion to DP"
     ],
-    "updatedAt": "2026-12-17"
+    "updatedAt": "2026-12-19"
   },
   {
     "id": "max-subarray",
@@ -887,7 +887,8 @@
     "aliases": [
       "子数组问题",
       "Subarray problems"
-    ]
+    ],
+    "updatedAt": "2026-12-19"
   },
   {
     "id": "lis",

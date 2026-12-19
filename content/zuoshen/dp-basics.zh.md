@@ -1811,14 +1811,14 @@ public:
   进阶：时间复杂度O(mn^2)，空间复杂度O(nm)
 
 
-##### **输入描述:**
+输入描述
 
 ```
 第一行输入两个正整数nnn和mmm.
 1≤m≤n≤50
 ```
 
-##### **输出描述:**
+输出描述
 
 ```
 输出一个答案表示方案数
@@ -2081,6 +2081,9 @@ public:
 		//不要？
 		//dp[i][j] += dp[i-1][j]
         //也就是说如果满足条件需要加两项，不满足条件只加一项
+        // 有多长？ max
+        // 有多少？ +=
+        // 核心是是否选择s[i-1]这个字符来构成目标子序列
         for(int i = 0; i<=n;i++){
             dp[i][0] = 1;//空串算1
         }
@@ -2255,6 +2258,37 @@ public:
 		return dp1[m];
     }
 };
+//滚动数组
+class Solution {
+public:
+    int minDistance(string word1, string word2) {
+        int n = word1.size();
+        int m = word2.size();
+
+        vector<vector<int>> dp(2, vector<int>(m+1, 0));
+
+        for (int j = 1; j <= m; j++) {
+            dp[0][j] = j;
+        }
+
+        for (int i = 1; i <= n; i++) {
+            int cur = i % 2;
+            int pre = (i - 1) % 2;
+
+            dp[cur][0] = i;  // 注意这里！
+
+            for (int j = 1; j <= m; j++) {
+                dp[cur][j] = min(
+                    min(dp[pre][j-1] + (word1[i-1] == word2[j-1] ? 0 : 1),
+                        1 + dp[pre][j]),
+                    1 + dp[cur][j-1]
+                );
+            }
+        }
+
+        return dp[n % 2][m];
+    }
+};
 ```
 
 ## [leetcode LCR 096. 交错字符串](https://leetcode.cn/problems/IY6buf/description/)
@@ -2377,6 +2411,44 @@ public:
 			}
 		}
 		return dp1[m];
+    }
+};
+//滚动数组
+class Solution {
+public:
+    bool isInterleave(string s1, string s2, string s3) {
+        int n = s1.size();
+        int m = s2.size();
+        if (s3.size() != n + m) {
+            return false;
+        }
+        vector<vector<int>> dp(2, vector<int>(m+1, 0));
+        dp[0][0] = 1;
+        // 初始化第0行
+        for (int j = 1; j <= m; j++) {
+            if (s2[j-1] == s3[j-1]) {
+                dp[0][j] = 1;
+            }
+            else {
+                break;
+            }
+        }
+        for (int i = 1; i <= n; i++) {
+            int cur = i % 2;
+            int pre = (i - 1) % 2;
+            // 初始化当前行的第0列
+            dp[cur][0] = dp[pre][0] && (s1[i-1] == s3[i-1]);
+            for (int j = 1; j <= m; j++) {
+                dp[cur][j] = 0;  // 必须清零
+                if (s1[i-1] == s3[i+j-1]) {
+                    dp[cur][j] |= dp[pre][j];
+                }
+                if (s2[j-1] == s3[i+j-1]) {
+                    dp[cur][j] |= dp[cur][j-1];
+                }
+            }
+        }
+        return dp[n % 2][m];
     }
 };
 ```
@@ -2625,6 +2697,39 @@ int main(){
         return dp[m][n];
      }
  };
+ // 滚动数组
+ int zeros, ones;
+ class Solution {
+ public:
+     void zeros_and_ones(string str) {
+         zeros = 0;
+         ones = 0;
+         for (int i = 0; i < str.size(); i++) {
+             if (str[i] == '0') zeros++;
+             else ones++;
+         }
+     }
+     int findMaxForm(vector<string>& strs, int m, int n) {
+         vector<vector<vector<int>>> dp(2, vector<vector<int>>(m+1, vector<int>(n+1, 0)));
+         for (int i = (int)strs.size() - 1; i >= 0; i--) {
+             int cur = i % 2;
+             int pre = (i + 1) % 2;
+             zeros_and_ones(strs[i]);
+             for (int z = 0, p1, p2; z <= m; z++) {
+                 for (int o = 0; o <= n; o++) {
+                     p1 = dp[pre][z][o]; // 不选
+                     p2 = 0;
+                     if (zeros <= z && ones <= o) {
+                         p2 = dp[pre][z-zeros][o-ones] + 1; // 选
+                     }
+                     dp[cur][z][o] = max(p1, p2);
+                 }
+             }
+         }
+         return dp[0][m][n];
+     }
+ };
+
  ```
 
 ## [leetcode 879. 盈利计划 - 力扣](https://leetcode.cn/problems/profitable-schemes/description/)
@@ -2703,6 +2808,406 @@ public:
     int profitableSchemes(int n, int minProfit, vector<int>& group, vector<int>& profit) {
         vector<vector<vector<int>>> dp(group.size(), vector<vector<int>> (n + 1, vector<int> (minProfit + 1, -1)));
         return f1(group, profit, 0, n, minProfit, dp);
+    }
+};
+//严格位置依赖
+#define mod 1000000007
+class Solution {
+public:
+    int profitableSchemes(int n, int minProfit, vector<int>& group, vector<int>& profit) {
+        vector<vector<vector<int>>> dp(group.size() + 1, vector<vector<int>> (n + 1, vector<int> (minProfit + 1, 0)));
+        for (int i = 0; i<=n;i++){
+        	dp[group.size()][i][0] = 1;
+		}
+		for (int i = group.size() - 1; i>=0;i--){
+			for (int r = n; r>=0;r--){
+				for (int s = minProfit; s>=0; s--){
+					dp[i][r][s] = dp[i+1][r][s];
+					if (group[i] <= r){
+						dp[i][r][s] = (dp[i][r][s] + dp[i+1][r - group[i]][max(0, s - profit[i])] ) % mod;//利润还需要-5元，但是还要算之后的方案数，所以不能直接返回，改成0是为了防止越界
+					}
+				}
+			}
+		}
+		return dp[0][n][minProfit];
+    }
+};
+//空间压缩
+#define mod 1000000007
+class Solution {
+public:
+    int profitableSchemes(int n, int minProfit, vector<int>& group, vector<int>& profit) {
+        vector<vector<int>> dp(n+1, vector<int> (minProfit + 1, 0));
+        for (int i = 0; i <= n; i++){
+        	dp[i][0] = 1;
+		}
+		for (int i = group.size() - 1; i>=0; i--){
+			for (int r = n; r>=0;r--){
+				for (int s = minProfit; s>=0; s--){
+					if (group[i] <= r){
+						dp[r][s] = (dp[r][s] + dp[r - group[i]][max(0, s - profit[i])] ) % mod;
+					}
+				}
+			}
+		}
+		return dp[n][minProfit];
+    }
+};
+#define mod 1000000007
+class Solution {
+public:
+    int profitableSchemes(int n, int minProfit,
+                          vector<int>& group, vector<int>& profit) {
+        int k = group.size();
+        vector<vector<vector<int>>> dp(2, vector<vector<int>>(n+1, vector<int>(minProfit+1, 0)));
+        // 初始化原来的第 k 层
+        for (int r = 0; r <= n; r++) {
+            dp[k % 2][r][0] = 1;
+        }
+        for (int i = k - 1; i >= 0; i--) {
+            int cur = i % 2;
+            int pre = (i + 1) % 2;
+            for (int r = n; r >= 0; r--) {
+                for (int s = minProfit; s >= 0; s--) {
+                    // 不选
+                    dp[cur][r][s] = dp[pre][r][s];
+                    // 选
+                    if (group[i] <= r) {
+                        dp[cur][r][s] = (
+                            dp[cur][r][s] +
+                            dp[pre][r-group[i]][max(0, s-profit[i])]
+                        ) % mod;
+                    }
+                }
+            }
+        }
+        return dp[0][n][minProfit];
+    }
+};
+```
+
+## [leetcode 688 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/)
+
+在一个 `n x n` 的国际象棋棋盘上，一个骑士从单元格 `(row, column)` 开始，并尝试进行 `k` 次移动。行和列是 **从 0 开始** 的，所以左上单元格是 `(0,0)` ，右下单元格是 `(n - 1, n - 1)` 。
+
+象棋骑士有8种可能的走法，如下图所示。每次移动在基本方向上是两个单元格，然后在正交方向上是一个单元格。
+
+![img](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2018/10/12/knight.png)
+
+每次骑士要移动时，它都会随机从8种可能的移动中选择一种(即使棋子会离开棋盘)，然后移动到那里。
+
+骑士继续移动，直到它走了 `k` 步或离开了棋盘。
+
+返回 *骑士在棋盘停止移动后仍留在棋盘上的概率* 。
+
+
+
+**示例 1：**
+
+```
+输入: n = 3, k = 2, row = 0, column = 0
+输出: 0.0625
+解释: 有两步(到(1,2)，(2,1))可以让骑士留在棋盘上。
+在每一个位置上，也有两种移动可以让骑士留在棋盘上。
+骑士留在棋盘上的总概率是0.0625。
+```
+
+**示例 2：**
+
+```
+输入: n = 1, k = 0, row = 0, column = 0
+输出: 1.00000
+```
+
+
+
+**提示:**
+
+- `1 <= n <= 25`
+- `0 <= k <= 100`
+- `0 <= row, column <= n - 1`
+
+```cpp
+class Solution {
+public:
+	//从(i, j) 出发还剩k步，返回最后在棋盘上的概率
+	double f(int n, int i, int j, int k, vector<vector<vector<double>>>  & dp){
+		if (i < 0 || i >= n || j < 0 || j >= n){
+			return 0;
+		}
+		if (dp[i][j][k] != -1){
+			return dp[i][j][k];
+		}
+		double ans = 0;
+		if (k == 0){
+			ans = 1;
+		}
+		else{
+			ans += (f(n, i-2, j+1, k-1, dp) / 8);
+			ans += (f(n, i-1, j+2, k-1, dp) / 8);
+			ans += (f(n, i+1, j+2, k-1, dp) / 8);
+			ans += (f(n, i+2, j+1, k-1, dp) / 8);
+			ans += (f(n, i+2, j-1, k-1, dp) / 8);
+			ans += (f(n, i+1, j-2, k-1, dp) / 8);
+			ans += (f(n, i-1, j-2, k-1, dp) / 8);
+			ans += (f(n, i-2, j-1, k-1, dp) / 8);
+		}
+		dp[i][j][k] = ans;
+		return ans;
+	}
+    double knightProbability(int n, int k, int row, int column) {
+        vector<vector<vector<double>>> dp(n, vector<vector<double>> (n, vector<double> (k + 1, -1)));
+        return f(n, row, column, k, dp);
+    }
+};
+```
+
+## [leetcode 2435 矩阵中和能被 K 整除的路径](https://leetcode.cn/problems/paths-in-matrix-whose-sum-is-divisible-by-k/description/)
+
+给你一个下标从 **0** 开始的 `m x n` 整数矩阵 `grid` 和一个整数 `k` 。你从起点 `(0, 0)` 出发，每一步只能往 **下** 或者往 **右** ，你想要到达终点 `(m - 1, n - 1)` 。
+
+请你返回路径和能被 `k` 整除的路径数目，由于答案可能很大，返回答案对 `109 + 7` **取余** 的结果。
+
+**示例 1：**
+
+```
+输入：grid = [[5,2,4],[3,0,5],[0,7,2]], k = 3
+输出：2
+解释：有两条路径满足路径上元素的和能被 k 整除。
+第一条路径为上图中用红色标注的路径，和为 5 + 2 + 4 + 5 + 2 = 18 ，能被 3 整除。
+第二条路径为上图中用蓝色标注的路径，和为 5 + 3 + 0 + 5 + 2 = 15 ，能被 3 整除。
+```
+
+**示例 2：**
+
+![img](https://assets.leetcode.com/uploads/2022/08/17/image-20220817112930-3.png)
+
+```
+输入：grid = [[0,0]], k = 5
+输出：1
+解释：红色标注的路径和为 0 + 0 = 0 ，能被 5 整除。
+```
+
+**示例 3：**
+
+![img](https://assets.leetcode.com/uploads/2022/08/12/image-20220812224605-3.png)
+
+```
+输入：grid = [[7,3,4,9],[2,3,6,2],[2,3,7,0]], k = 1
+输出：10
+解释：每个数字都能被 1 整除，所以每一条路径的和都能被 k 整除。
+```
+
+
+
+**提示：**
+
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m, n <= 5 * 104`
+- `1 <= m * n <= 5 * 104`
+- `0 <= grid[i][j] <= 100`
+- `1 <= k <= 50`
+
+```cpp
+//余数作为第三个可变参量，倍数常见做法（%k）
+// 自顶向下
+using ll = long long;
+#define mod 1000000007
+class Solution {
+public:
+	int f1(vector<vector<int>> & grid, int n, int m, int k, int i, int j, int r, vector<vector<vector<ll>>>  & dp){
+        // 当前来到(i, j)位置，最终一定要走到右下角(n-1, m-1)
+        // 有多少条路径，累加和 %k 的结果是 r（余数）
+		if (i == n - 1 && j == m - 1){
+			return grid[i][j] % k == r ? 1 : 0;
+		}
+		if (dp[i][j][r] != -1){
+			return dp[i][j][r];
+		}
+		int need = (r + k - grid[i][j] % k) % k; // 剩下的子累加和（<i, j> -> <n-1, m-1> 余 r，当前 <i, j> 余 grid[i][j] % k, 去掉<i, j>余（r - grid[i][j] % k + k） % k）,减法的模运算
+		ll ans = 0;
+		if (i + 1 < n){
+			ans += f1(grid, n, m, k, i + 1, j, need, dp);
+		}
+		if (j + 1 < m){
+			ans = (f1(grid, n, m, k, i, j + 1, need, dp) + ans) % mod;
+		}
+		dp[i][j][r] = ans;
+		return ans;
+	}
+    int numberOfPaths(vector<vector<int>>& grid, int k) {
+        int n = grid.size();
+		int m = grid[0].size();
+		vector<vector<vector<ll>>>  dp(n+1, vector<vector<ll>> (m+1, vector<ll> (k+1, -1)));
+		return f1(grid, n, m, k, 0, 0, 0, dp);
+    }
+};
+//位置依赖
+using ll = long long;
+#define mod 1000000007
+class Solution {
+public:
+    int numberOfPaths(vector<vector<int>>& grid, int k) {
+        int n = grid.size();
+		int m = grid[0].size();
+		vector<vector<vector<ll>>>  dp(n, vector<vector<ll>> (m, vector<ll> (k, 0)));
+		dp[n-1][m-1][grid[n-1][m-1] % k] = 1; // 初始化
+        // 永远在m-1列
+		for (int i = n - 2; i>=0;i--){
+			for (int r = 0; r < k;r++){ // 厚度展开
+				dp[i][m-1][r] = dp[i+1][m-1][(r + k - grid[i][m-1] % k) % k];
+			}
+		}
+        // 永远在n-1行
+		for (int j = m - 2; j>=0;j--){
+			for (int r = 0; r <k;r++){ // 厚度展开
+				dp[n-1][j][r] = dp[n-1][j+1][(r + k - grid[n-1][j] % k) % k];
+			}
+		}
+		for (int i = n - 2; i >=0;i--){
+			for (int j = m - 2; j >=0;j--){
+				for (int r = 0; r < k;r++){
+					int need  = (r + k - grid[i][j] % k) % k;
+					dp[i][j][r] = dp[i+1][j][need];
+					dp[i][j][r] = (dp[i][j][r] + dp[i][j+1][need]) % mod;
+				}
+			}
+		}
+		return dp[0][0][0];
+    }
+};
+```
+
+## [leetcode 87 扰乱字符串](https://leetcode.cn/problems/scramble-string/)
+
+使用下面描述的算法可以扰乱字符串 `s` 得到字符串 `t` ：
+
+1. 如果字符串的长度为 1 ，算法停止
+2. 如果字符串的长度 > 1 ，执行下述步骤：
+   - 在一个随机下标处将字符串分割成两个非空的子字符串。即，如果已知字符串 `s` ，则可以将其分成两个子字符串 `x` 和 `y` ，且满足 `s = x + y` 。
+   - **随机** 决定是要「交换两个子字符串」还是要「保持这两个子字符串的顺序不变」。即，在执行这一步骤之后，`s` 可能是 `s = x + y` 或者 `s = y + x` 。
+   - 在 `x` 和 `y` 这两个子字符串上继续从步骤 1 开始递归执行此算法。
+
+给你两个 **长度相等** 的字符串 `s1` 和 `s2`，判断 `s2` 是否是 `s1` 的扰乱字符串。如果是，返回 `true` ；否则，返回 `false` 。
+
+**示例 1：**
+
+```
+输入：s1 = "great", s2 = "rgeat"
+输出：true
+解释：s1 上可能发生的一种情形是：
+"great" --> "gr/eat" // 在一个随机下标处分割得到两个子字符串
+"gr/eat" --> "gr/eat" // 随机决定：「保持这两个子字符串的顺序不变」
+"gr/eat" --> "g/r / e/at" // 在子字符串上递归执行此算法。两个子字符串分别在随机下标处进行一轮分割
+"g/r / e/at" --> "r/g / e/at" // 随机决定：第一组「交换两个子字符串」，第二组「保持这两个子字符串的顺序不变」
+"r/g / e/at" --> "r/g / e/ a/t" // 继续递归执行此算法，将 "at" 分割得到 "a/t"
+"r/g / e/ a/t" --> "r/g / e/ a/t" // 随机决定：「保持这两个子字符串的顺序不变」
+算法终止，结果字符串和 s2 相同，都是 "rgeat"
+这是一种能够扰乱 s1 得到 s2 的情形，可以认为 s2 是 s1 的扰乱字符串，返回 true
+```
+
+**示例 2：**
+
+```
+输入：s1 = "abcde", s2 = "caebd"
+输出：false
+```
+
+**示例 3：**
+
+```
+输入：s1 = "a", s2 = "a"
+输出：true
+```
+
+
+
+**提示：**
+
+- `s1.length == s2.length`
+- `1 <= s1.length <= 30`
+- `s1` 和 `s2` 由小写英文字母组成
+
+```cpp
+// 这道题没法贪心
+class Solution {
+public:
+	bool f3(string s1, string s2, int l1, int l2, int len, vector<vector<vector<int>>> & dp){
+		if (len == 1){
+			return s1[l1] == s2[l2];
+		}
+		if (dp[l1][l2][len] != 0){
+			return dp[l1][l2][len] == 1;
+		}
+		bool ans = false;
+        // 不交错去讨论扰乱关系
+		for (int k = 1; k<len; k++){
+			if (f3(s1, s2, l1, l2, k, dp) && f3(s1, s2, l1 + k, l2 + k, len - k, dp)){
+				ans = true;
+				break;
+			}
+		}
+        // 交错去讨论扰乱关系
+		if (!ans){
+			for (int i = l1 + 1, j = l2 + len - 1, k = 1; k < len; i++, j--, k++){
+				if (f3(s1, s2, l1, j, k, dp) && f3(s1, s2, i, l2, len - k, dp))
+				{
+					ans = true;
+					break;
+				}
+			}
+		}
+		dp[l1][l2][len] = ans ? 1 : -1;
+		return ans;
+	}
+    bool isScramble(string s1, string s2) {
+        int n = s1.size();
+        vector<vector<vector<int>>> dp(n, vector<vector<int>> (n, vector<int> (n+1, 0)));
+        // dp[l1][l2][len] : int 0 -> 没展开过
+		// -1 -> 展开过 false
+		// 1 -> 展开过 true
+        return f3(s1, s2, 0, 0, n, dp);
+    }
+};
+// 枚举行为无法优化，时间复杂度O(n^4)
+class Solution {
+public:
+    bool isScramble(string s1, string s2) {
+        int n = s1.size();
+        vector<vector<vector<int>>> dp(n, vector<vector<int>> (n, vector<int> (n+1, 0)));
+        // dp[l1][l2][len] : int 0 -> 没展开过
+		// -1 -> 展开过 false
+		// 1 -> 展开过 true
+		// 填写len == 1层的格子
+        for(int l1 = 0; l1 < n;l1++){
+        	for(int l2 = 0; l2 < n;l2++){
+        		dp[l1][l2][1] = s1[l1] == s2[l2];
+			}
+		}
+		for (int len = 2; len<=n;len++){
+			// 注意如下的边界的条件： l1 <= n - len l2 <= n - len
+            // 递归不会碰到的位置 dp表也没必要算
+			for(int l1 = 0; l1 <= n - len; l1++){
+				for (int l2 = 0; l2 <= n - len; l2++){
+					for(int k = 1; k <len; k++){
+						if (dp[l1][l2][k] && dp[l1+k][l2+k][len-k]){
+							dp[l1][l2][len] = true;
+							break;
+						}
+					}
+					if(!dp[l1][l2][len]){
+						for (int i = l1 + 1, j = l2 + len - 1, k = 1; k<len; i++, j--, k++){
+							if (dp[l1][j][k] && dp[i][l2][len - k]){
+								dp[l1][l2][len] = true;
+								break;
+							}
+						}
+					}
+				}
+			}
+		}
+		return dp[0][0][n];
     }
 };
 ```

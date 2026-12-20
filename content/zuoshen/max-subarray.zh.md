@@ -319,8 +319,6 @@ public:
 
 ## [leetcode 2560. 打家劫舍 IV](https://leetcode.cn/problems/house-robber-iv/description/)
 
-（环形数组中不能选相邻元素的最大累加和）
-
 沿街有一排连续的房屋。每间房屋内都藏有一定的现金。现在有一位小偷计划从这些房屋中窃取现金。
 
 由于相邻的房屋装有相互连通的防盗系统，所以小偷 **不会窃取相邻的房屋** 。
@@ -447,7 +445,6 @@ public:
 		int m = matrix[0].size();
 		vector<int> nums(m, 0);
 		for (int up = 0; up<n;up++){
-			fill(nums.begin(), nums.end(), 0);
 			for (int down = up; down<n;down++){
 				for(int l = 0, r = 0, pre = INT_MIN; r < m; r++){
 					nums[r] += matrix[down][r];
@@ -478,3 +475,269 @@ public:
     }
 };
 ```
+
+## [leetcode 152 乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/description/)
+
+给你一个整数数组 `nums` ，请你找出数组中乘积最大的非空连续 子数组（该子数组中至少包含一个数字），并返回该子数组所对应的乘积。
+
+测试用例的答案是一个 **32-位** 整数。
+
+**请注意**，一个只包含一个元素的数组的乘积是这个元素的值。
+
+
+
+**示例 1:**
+
+```
+输入: nums = [2,3,-2,4]
+输出: 6
+解释: 子数组 [2,3] 有最大乘积 6。
+```
+
+**示例 2:**
+
+```
+输入: nums = [-2,0,-1]
+输出: 0
+解释: 结果不能为 2, 因为 [-2,-1] 不是子数组。
+```
+
+
+
+**提示:**
+
+- `1 <= nums.length <= 2 * 104`
+- `-10 <= nums[i] <= 10`
+- `nums` 的任何子数组的乘积都 **保证** 是一个 **32-位** 整数
+
+本题可以改成double类型的
+
+```cpp
+class Solution {
+public:
+    int maxProduct(vector<int>& nums) {
+    	// 相比于最大累加和，需要考虑符号
+        int n = nums.size();
+        vector<int> dp1(n, 1);
+        dp1[0] = nums[0];
+        vector<int> dp2(n, 1);
+        dp2[0] = nums[0];
+        int ans = nums[0];
+        for (int i = 1; i<n;i++){
+        	dp1[i] = min(min(dp1[i-1] * nums[i], nums[i]), dp2[i-1] * nums[i]);
+        	dp2[i] = max(max(dp1[i-1] * nums[i], nums[i]), dp2[i-1] * nums[i]);
+        	ans = max(dp2[i], ans);
+		}
+		return ans;
+    }
+};
+```
+
+## 子序列累加和必须被7整除的最大累加和
+
+子序列累加和必须被7整除的最大累加和
+
+给定一个非负数组nums，可以任意选择数字组成子序列，但是子序列的累加和必须被7整除，返回最大累加和
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// dp[i][j] : nums前i个数里形成子序列的累加和  % 7 == j，这样的子序列，最大累加和是多少？
+int n;
+int main(){
+	cin >> n;
+	vector<int> nums(n);
+	for (int i = 0; i<n;i++){
+		cin >> nums[i];
+	}
+	vector<vector<int>> dp(n+1, vector<int> (7, INT_MIN));
+	dp[0][0] = 0;
+	dp[0][nums[0] % 7] = nums[0];
+	for (int i = 1; i<=n;i++){
+		for (int j = 0; j<7;j++){
+			dp[i][j] = dp[i-1][j];
+			int need = (j - nums[i-1] % 7 + 7 ) % 7;
+			if (dp[i-1][need] != INT_MIN){
+				dp[i][j] = max(dp[i][j], nums[i-1] + dp[i-1][need]);
+			}
+		}
+	}
+	cout << dp[n][0];
+}
+```
+
+## 魔法卷轴
+
+给定一个数组nums，其中可能有正，负，0，每个魔法卷轴可以把nums中连续的一段全变成0，你希望数组整体的累加和尽可能大，卷轴使不使用、使用多少随意，但一共只有2个魔法卷轴，请返回数组尽可能大的累加和
+
+这道题可以转化为：**在数组中找到至多两个互不重叠的连续子数组，使它们的累加和之和尽可能小。**
+
+为什么以下代码没有单独考虑使用0，1个卷轴？
+
+因为left 和right 初始化为0时，本身就不能使用卷轴
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+long long solve(vector<int>& nums){
+    int n = nums.size();
+    long long sum = 0;
+    vector<long long> left(n+1, 0);
+    vector<long long> right(n+1, 0);
+    long long cur = 0;
+    // 前 i 个元素的最小连续子数组和
+    for(int i = 1; i <= n; i++){
+        cur = min((long long)nums[i-1], cur + nums[i-1]);
+        left[i] = min(left[i-1], cur);
+        sum += nums[i-1];
+    }
+    cur = 0;
+    // 下标 i 到 n-1 的最小连续子数组和
+    for(int i = n-1; i >= 0; i--){
+        cur = min((long long)nums[i], cur + nums[i]);
+        right[i] = min(right[i+1], cur);
+    }
+    long long ans = sum;
+    // 枚举分割点
+    for(int i = 0; i <= n; i++){
+        ans = max(ans, sum - left[i] - right[i]);
+    }
+    return ans;
+}
+```
+
+## [leetcode 689 三个无重叠子数组的最大和](https://leetcode.cn/problems/maximum-sum-of-3-non-overlapping-subarrays/)
+
+给你一个整数数组 `nums` 和一个整数 `k` ，找出三个长度为 `k` 、互不重叠、且全部数字和最大的子数组，并返回这三个子数组。
+
+以下标的数组形式返回结果，数组中的每一项分别指示每个子数组的起始位置（下标从 **0** 开始）。如果有多个结果，返回字典序最小的一个。
+
+
+
+**示例 1：**
+
+```
+输入：nums = [1,2,1,2,6,7,5,1], k = 2
+输出：[0,3,5]
+解释：子数组 [1, 2], [2, 6], [7, 5] 对应的起始下标为 [0, 3, 5]。
+也可以取 [2, 1], 但是结果 [1, 3, 5] 在字典序上更大。
+```
+
+**示例 2：**
+
+```
+输入：nums = [1,2,1,2,1,2,1,2,1], k = 2
+输出：[0,2,4]
+```
+
+
+
+**提示：**
+
+- `1 <= nums.length <= 2 * 104`
+- `1 <= nums[i] < 216`
+- `1 <= k <= floor(nums.length / 3)`
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+class Solution {
+public:
+    vector<int> maxSumOfThreeSubarrays(vector<int>& nums, int k) {
+        int n = nums.size();
+        int m = n - k + 1;
+        vector<int> sum(m, 0);
+        // 滑动窗口求长度为k的子数组和
+		for (int i = 0; i<k;i++){
+			sum[0] +=  nums[i];
+		}
+		for (int i = 1; i<m;i++){
+			sum[i] = sum[i-1] - nums[i-1] + nums[i+k-1];
+		}
+        // prefix[i] : argmax_k{sum[k]}, k属于[0, i];
+		vector<int> prefix(m, 0);
+		vector<int> suffix(m, 0);
+		// 前缀最优下标
+		for (int i = 1; i<m;i++){
+			if(sum[i] > sum[prefix[i-1]]){
+				prefix[i] = i;
+			}
+			else{
+				prefix[i] = prefix[i-1];
+			}
+		}
+		// 后缀最优下标
+		suffix[m-1] = m - 1;
+		for (int i = m - 2; i>=0;i--){
+			if (sum[i] >= sum[suffix[i+1]]){
+				suffix[i] = i;
+			}
+			else{
+				suffix[i] = suffix[i+1];
+			}
+		}
+		vector<int> ans(3);
+		int maxsum = INT_MIN;
+		for (int i = k; i<m - k;i++){
+			int l = prefix[i-k];
+			int r = suffix[i+k];
+			int cur = sum[l] + sum[r] + sum[i];
+			if (cur > maxsum){
+				maxsum = cur;
+				ans = {l, i, r};
+			}
+		}
+		return ans;
+    }
+};
+```
+
+## 可以翻转1次的情况下子数组最大累加和
+
+给定一个数组nums，现在允许你随意选择数组连续一段进行翻转，也就是子数组逆序的调整，返回必须随意翻转1次之后，子数组的最大累加和
+
+```cpp
+//翻转区域不可能在新数组最大累加和的子数组中
+//翻转区域不可能完全包住新数组最大累加和的子数组
+//翻转区域不可能和新数组最大累加和的子数组没有交集
+//假如用集合的思想来类比，翻转区域和新数组最大累加和的子数组区域是有交集的，但没有包含关系
+```
+
+可以转化为**寻找两个互不重叠的连续子数组，并使它们的累加和之和最大。**
+
+和魔法卷轴问题一样，枚举一个分割点，将原数组划分为左右两部分。
+
+- `left[i]`：`nums[0...i]` 中的最大连续子数组和。
+- `right[i]`：`nums[i...n-1]` 中的最大连续子数组和。
+
+```cpp
+class Solution {
+public:
+    int maxSum(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> left(n, 0);
+		vector<int> right(n, 0);
+		left[0] = nums[0];
+		int sum = nums[0];
+		for (int i = 1; i<n;i++){
+			sum = max(sum + nums[i], nums[i]);
+			left[i] = max(left[i-1], sum);
+		}
+		right[n-1] = nums[n-1];
+		sum = nums[n-1];
+		for (int i = n -2;i>=0;i--){
+			sum = max(sum + nums[i], nums[i]);
+			right[i] = max(right[i+1], sum);
+		}
+		int ans = left[n-1];
+		for (int i = 0; i<n-1;i++){
+			ans = max(ans, left[i] + right[i+1]);
+		}
+		return ans;
+    }
+};
+```
+
+## 缺一道
+
+有一个单调队列+动态规划没学

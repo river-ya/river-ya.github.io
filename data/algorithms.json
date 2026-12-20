@@ -888,7 +888,7 @@
       "子数组问题",
       "Subarray problems"
     ],
-    "updatedAt": "2026-12-19"
+    "updatedAt": "2026-12-20"
   },
   {
     "id": "lis",
@@ -906,13 +906,16 @@
       "072"
     ],
     "prerequisiteIds": [],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/lis.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "最长递增子序列",
       "Longest increasing subsequence"
-    ]
+    ],
+    "updatedAt": "2026-12-20"
   },
   {
     "id": "knapsack-dp",
@@ -934,13 +937,16 @@
     "prerequisiteIds": [
       "dp-basics"
     ],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/knapsack-dp.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "背包 DP",
       "Knapsack DP"
-    ]
+    ],
+    "updatedAt": "2026-12-20"
   },
   {
     "id": "interval-dp",

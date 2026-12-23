@@ -106,5 +106,140 @@
       "递归"
     ],
     "file": "content/p1228-carpet-tiling.zh.md"
+  },
+  {
+    "slug": "p1854-flower-shop",
+    "translationKey": "p1854-flower-shop",
+    "locale": "zh-CN",
+    "title": "P1854 [IOI 1999] 花店橱窗布置",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "动态规划"
+    ],
+    "file": "content/p1854-flower-shop.zh.md"
+  },
+  {
+    "slug": "p1434-skiing",
+    "translationKey": "p1434-skiing",
+    "locale": "zh-CN",
+    "title": "P1434 [SHOI2002] 滑雪",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "记忆化搜索",
+      "动态规划"
+    ],
+    "file": "content/p1434-skiing.zh.md"
+  },
+  {
+    "slug": "p4017-food-chain",
+    "translationKey": "p4017-food-chain",
+    "locale": "zh-CN",
+    "title": "P4017 最大食物链计数",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "拓扑排序",
+      "动态规划"
+    ],
+    "file": "content/p4017-food-chain.zh.md"
+  },
+  {
+    "slug": "p1106-delete-digits",
+    "translationKey": "p1106-delete-digits",
+    "locale": "zh-CN",
+    "title": "P1106 删数问题",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "贪心",
+      "单调栈"
+    ],
+    "file": "content/p1106-delete-digits.zh.md"
+  },
+  {
+    "slug": "p1090-merge-fruits",
+    "translationKey": "p1090-merge-fruits",
+    "locale": "zh-CN",
+    "title": "P1090 [NOIP 2004 提高组] 合并果子",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "贪心",
+      "哈夫曼树"
+    ],
+    "file": "content/p1090-merge-fruits.zh.md"
+  },
+  {
+    "slug": "p1443-knight-traversal",
+    "translationKey": "p1443-knight-traversal",
+    "locale": "zh-CN",
+    "title": "P1443 马的遍历",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "BFS",
+      "最短路径"
+    ],
+    "file": "content/p1443-knight-traversal.zh.md"
+  },
+  {
+    "slug": "p1784-sudoku",
+    "translationKey": "p1784-sudoku",
+    "locale": "zh-CN",
+    "title": "P1784 数独",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "DFS",
+      "回溯"
+    ],
+    "file": "content/p1784-sudoku.zh.md"
+  },
+  {
+    "slug": "p1141-01-maze",
+    "translationKey": "p1141-01-maze",
+    "locale": "zh-CN",
+    "title": "P1141 01迷宫",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-23",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "DFS",
+      "连通块"
+    ],
+    "file": "content/p1141-01-maze.zh.md"
   }
 ]

@@ -81,7 +81,7 @@
     "summary": "",
     "status": "published",
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-24",
     "nodeIds": [],
     "tags": [
       "算法",
@@ -241,5 +241,22 @@
       "连通块"
     ],
     "file": "content/p1141-01-maze.zh.md"
+  },
+  {
+    "slug": "p4170-coloring",
+    "translationKey": "p4170-coloring",
+    "locale": "zh-CN",
+    "title": "P4170 [CQOI2007] 涂色",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-24",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "区间 DP",
+      "动态规划"
+    ],
+    "file": "content/p4170-coloring.zh.md"
   }
 ]

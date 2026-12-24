@@ -946,7 +946,7 @@
       "背包 DP",
       "Knapsack DP"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-24"
   },
   {
     "id": "interval-dp",
@@ -965,13 +965,16 @@
       "077"
     ],
     "prerequisiteIds": [],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/interval-dp.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "区间 DP",
       "Interval DP"
-    ]
+    ],
+    "updatedAt": "2026-12-24"
   },
   {
     "id": "tree-dp",

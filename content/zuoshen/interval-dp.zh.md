@@ -782,3 +782,240 @@ int main(){
 	cout << dp[0][n-1];
 }
 ```
+
+## [luogu P3205 合唱队](https://www.luogu.com.cn/problem/P3205)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+const int mod = 19650827;
+int n;
+vector<int> arr;
+int main(){
+	cin>>n;
+	arr.resize(n);
+	for (int i = 0; i<n;i++){
+		cin>> arr[i];
+	}
+	vector<vector<vector<int>>> dp(n, vector<vector<int>> (n, vector<int> (2, 0)));
+	// dp[l][r][0] : 组成区间[l, r],最后加入的学生是arr[l]的方案数
+	// dp[l][r][1] : 组成区间[l, r],最后加入的学生是arr[r]的方案数
+	for (int i = 0;i<n;i++){
+		dp[i][i][0] = 1;
+	}
+	for (int l = n - 2; l>=0;l--){
+		for (int r = l + 1; r<n;r++){
+			// 最后加入左端
+			if (arr[l] < arr[l+1]){
+				dp[l][r][0] += dp[l+1][r][0];
+			}
+			if (arr[l] < arr[r]){
+				dp[l][r][0] += dp[l+1][r][1];
+			}
+			// 最后加入右端
+			if(arr[r] > arr[l]){
+				dp[l][r][1] += dp[l][r-1][0];
+			}
+			if (arr[r] > arr[r-1]){
+				dp[l][r][1] += dp[l][r-1][1];
+			}
+			dp[l][r][0] %= mod;
+			dp[l][r][1] %= mod;
+		}
+	}
+	cout << (dp[0][n-1][0] + dp[0][n-1][1]) % mod;
+
+}
+```
+
+## [leetcode 546 移除盒子（cf2400）](https://leetcode.cn/problems/remove-boxes/)
+
+给出一些不同颜色的盒子 `boxes` ，盒子的颜色由不同的正数表示。
+
+你将经过若干轮操作去去掉盒子，直到所有的盒子都去掉为止。每一轮你可以移除具有相同颜色的连续 `k` 个盒子（`k >= 1`），这样一轮之后你将得到 `k * k` 个积分。
+
+返回 *你能获得的最大积分和* 。
+
+
+
+**示例 1：**
+
+```
+输入：boxes = [1,3,2,2,2,3,4,3,1]
+输出：23
+解释：
+[1, 3, 2, 2, 2, 3, 4, 3, 1]
+----> [1, 3, 3, 4, 3, 1] (3*3=9 分)
+----> [1, 3, 3, 3, 1] (1*1=1 分)
+----> [1, 1] (3*3=9 分)
+----> [] (2*2=4 分)
+```
+
+**示例 2：**
+
+```
+输入：boxes = [1,1,1]
+输出：9
+```
+
+**示例 3：**
+
+```
+输入：boxes = [1]
+输出：1
+```
+
+
+
+**提示：**
+
+- `1 <= boxes.length <= 100`
+- `1 <= boxes[i] <= 100`
+
+跳了
+
+## [leetcode 1000 合并石头的最低成本](https://leetcode.cn/problems/minimum-cost-to-merge-stones/description/)
+
+有 `n` 堆石头排成一排，第 `i` 堆中有 `stones[i]` 块石头。
+
+每次 **移动** 需要将 **连续的** `k` 堆石头合并为一堆，而这次移动的成本为这 `k` 堆中石头的总数。
+
+返回把所有石头合并成一堆的最低成本。如果无法合并成一堆，返回 `-1` 。
+
+
+
+**示例 1：**
+
+```
+输入：stones = [3,2,4,1], K = 2
+输出：20
+解释：
+从 [3, 2, 4, 1] 开始。
+合并 [3, 2]，成本为 5，剩下 [5, 4, 1]。
+合并 [4, 1]，成本为 5，剩下 [5, 5]。
+合并 [5, 5]，成本为 10，剩下 [10]。
+总成本 20，这是可能的最小值。
+```
+
+**示例 2：**
+
+```
+输入：stones = [3,2,4,1], K = 3
+输出：-1
+解释：任何合并操作后，都会剩下 2 堆，我们无法再进行合并。所以这项任务是不可能完成的。.
+```
+
+**示例 3：**
+
+```
+输入：stones = [3,5,1,2,6], K = 3
+输出：25
+解释：
+从 [3, 5, 1, 2, 6] 开始。
+合并 [5, 1, 2]，成本为 8，剩下 [3, 8, 6]。
+合并 [3, 8, 6]，成本为 17，剩下 [17]。
+总成本 25，这是可能的最小值。
+```
+
+
+
+**提示：**
+
+- `n == stones.length`
+- `1 <= n <= 30`
+- `1 <= stones[i] <= 100`
+- `2 <= k <= 30`
+
+跳了
+
+## [leetcode 730 统计不同回文子序列](https://leetcode.cn/problems/count-different-palindromic-subsequences/description/)
+
+给你一个字符串 `s` ，返回 `s` 中不同的非空回文子序列个数 。由于答案可能很大，请返回对 `109 + 7` **取余** 的结果。
+
+字符串的子序列可以经由字符串删除 0 个或多个字符获得。
+
+如果一个序列与它反转后的序列一致，那么它是回文序列。
+
+如果存在某个 `i` , 满足 `ai != bi` ，则两个序列 `a1, a2, ...` 和 `b1, b2, ...` 不同。
+
+
+
+**示例 1：**
+
+```
+输入：s = 'bccb'
+输出：6
+解释：6 个不同的非空回文子字符序列分别为：'b', 'c', 'bb', 'cc', 'bcb', 'bccb'。
+注意：'bcb' 虽然出现两次但仅计数一次。
+```
+
+**示例 2：**
+
+```
+输入：s = 'abcdabcdabcdabcdabcdabcdabcdabcddcbadcbadcbadcbadcbadcbadcbadcba'
+输出：104860361
+解释：共有 3104860382 个不同的非空回文子序列，104860361 是对 109 + 7 取余后的值。
+```
+
+
+
+**提示：**
+
+- `1 <= s.length <= 1000`
+- `s[i]` 仅包含 `'a'`, `'b'`, `'c'` 或 `'d'`
+
+```cpp
+const int mod = 1000000007;
+int last[256];
+using ll = long long;
+class Solution {
+public:
+    int countPalindromicSubsequences(string s) {
+        int n = s.size();
+        // left[i] : i位置左边和s[i]字符相等且最近的位置在哪，不存在就是-1
+		vector<int> left(n, -1);
+		memset(last, -1, sizeof(last));
+		for (int i = 0;i<n;i++){
+			left[i] = last[s[i]];
+			last[s[i]] = i;
+		}
+		// right[i] ：i位置右边和s[i]字符相等且最近的位置在哪，不存在就是n
+		vector<int> right(n, n);
+		memset(last, n, sizeof(last));
+		for(int i = n-1;i>=0;i--){
+			right[i] = last[s[i]];
+			last[s[i]] = i;
+		}
+
+        vector<vector<ll>> dp(n, vector<ll> (n, 0));
+        for(int i = 0;i<n;i++){
+        	dp[i][i] = 1;
+		}
+		for(int i = n - 2;i>=0;i--){
+			for (int j = i+1;j<n;j++){
+				if (s[i] != s[j]){
+					dp[i][j] = dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1] + mod;
+				}
+				else{
+					int l = right[i];
+					int r = left[j];
+					if (l > r){
+                        // 没有a
+						dp[i][j] = dp[i+1][j-1] * 2 + 2;
+					}
+					else if(l == r){
+                        //只有一个a
+						dp[i][j] = dp[i+1][j-1] * 2 + 1;
+					}
+					else{
+                        //超过1个a
+						dp[i][j] = dp[i+1][j-1] * 2 - dp[l+1][r-1] + mod;
+					}
+				}
+				dp[i][j] %= mod;
+			}
+		}
+		return dp[0][n-1];
+    }
+};
+```

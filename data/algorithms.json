@@ -772,13 +772,16 @@
       "061"
     ],
     "prerequisiteIds": [],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/mst.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "最小生成树",
       "Minimum spanning tree"
-    ]
+    ],
+    "updatedAt": "2026-12-26"
   },
   {
     "id": "bfs",
@@ -797,13 +800,16 @@
       "063"
     ],
     "prerequisiteIds": [],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/bfs.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "宽度优先遍历",
       "Breadth-first search"
-    ]
+    ],
+    "updatedAt": "2026-12-26"
   },
   {
     "id": "shortest-path",
@@ -830,7 +836,8 @@
     "aliases": [
       "最短路",
       "Shortest paths"
-    ]
+    ],
+    "updatedAt": "2026-12-26"
   },
   {
     "id": "dp-basics",
@@ -974,7 +981,7 @@
       "区间 DP",
       "Interval DP"
     ],
-    "updatedAt": "2026-12-24"
+    "updatedAt": "2026-12-26"
   },
   {
     "id": "tree-dp",

@@ -81,7 +81,7 @@
     "summary": "",
     "status": "published",
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-26",
     "nodeIds": [],
     "tags": [
       "算法",
@@ -258,5 +258,56 @@
       "动态规划"
     ],
     "file": "content/p4170-coloring.zh.md"
+  },
+  {
+    "slug": "p1111-repair-roads",
+    "translationKey": "p1111-repair-roads",
+    "locale": "zh-CN",
+    "title": "P1111 修复公路",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-26",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "并查集",
+      "贪心"
+    ],
+    "file": "content/p1111-repair-roads.zh.md"
+  },
+  {
+    "slug": "p1196-galaxy-heroes",
+    "translationKey": "p1196-galaxy-heroes",
+    "locale": "zh-CN",
+    "title": "P1196 [NOI2002] 银河英雄传说",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-26",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "并查集",
+      "带权并查集"
+    ],
+    "file": "content/p1196-galaxy-heroes.zh.md"
+  },
+  {
+    "slug": "p5691-equation-solutions",
+    "translationKey": "p5691-equation-solutions",
+    "locale": "zh-CN",
+    "title": "P5691 [NOI2001] 方程的解数",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-26",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "双向广搜",
+      "折半搜索"
+    ],
+    "file": "content/p5691-equation-solutions.zh.md"
   }
 ]

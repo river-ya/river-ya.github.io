@@ -9,7 +9,7 @@
 - [递归与 DFS](/blog/algorithm-recursion/)
 - [二叉树遍历](/blog/algorithm-binary-tree/) · [前缀树](/blog/algorithm-trie/) · [KMP](/blog/algorithm-kmp/)
 - [并查集](/blog/algorithm-union-find/) · [洪水填充](/blog/algorithm-flood-fill/)
-- [建图与拓扑排序](/blog/algorithm-topological-sort/) · [Floyd](/blog/algorithm-shortest-path/)
+- [建图与拓扑排序](/blog/algorithm-topological-sort/) · [最小生成树](/blog/algorithm-mst/) · [宽度优先遍历](/blog/algorithm-bfs/) · [最短路](/blog/algorithm-shortest-path/)
 - [最大公约数与同余](/blog/algorithm-gcd/) · [动态规划](/blog/algorithm-dp-basics/) · [子数组](/blog/algorithm-max-subarray/) · [最长递增子序列](/blog/algorithm-lis/) · [背包 DP](/blog/algorithm-knapsack-dp/) · [区间 DP](/blog/algorithm-interval-dp/)
 
 ## CSP 练习

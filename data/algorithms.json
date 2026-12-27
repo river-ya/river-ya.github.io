@@ -837,7 +837,7 @@
       "最短路",
       "Shortest paths"
     ],
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "dp-basics",
@@ -1669,13 +1669,16 @@
       "143"
     ],
     "prerequisiteIds": [],
-    "contentStatus": "planned",
-    "mainContentFiles": {},
+    "contentStatus": "published",
+    "mainContentFiles": {
+      "zh-CN": "content/zuoshen/difference-constraints.zh.md"
+    },
     "relatedArticleSlugs": [],
     "aliases": [
       "差分约束与同余最短路",
       "Difference constraints"
-    ]
+    ],
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "combinatorics",

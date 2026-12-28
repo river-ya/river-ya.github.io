@@ -181,3 +181,111 @@ int main(){
 2. 限制超级源点，比如n+1号点，然后对直接确定了值得节点连接一组正、负的边
 3. 利用spfa判断负环，如果出现了负环说明有矛盾
 4. 特别注意，连通超级源点和限制超级源点，一定要分离
+
+## [luogu P4926 倍杀测量者](https://www.luogu.com.cn/problem/P4926)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int n, s, t;
+const int maxn = 1003;
+const int maxm = 5005;
+const int maxq = 2001;
+int head[maxn];
+int nxt[maxm];
+int to[maxm];
+double weight[maxm];
+int cnt, l ,r;
+bool enter[maxn];
+int que[maxq];
+int store[maxn][4];
+int updatecnt[maxn];
+int known[maxn];
+void addEdge(int u, int v, double w){
+	nxt[cnt] = head[u];
+	to[cnt] = v;
+	weight[cnt] = w;
+	head[u] = cnt++;
+}
+bool check(double limit, vector<double> & distance){
+	cnt = 1, l = 0, r = 0;
+	fill(enter, enter + n + 2, false);
+	fill(head, head + n + 2, 0);
+	fill(distance.begin(), distance.end(), INT_MAX);
+	fill(updatecnt, updatecnt + n + 2, 0);
+	for (int i = 0;i<s;i++){
+		if (store[i][0] == 1){
+			if ((double)store[i][3] - limit > 0){
+				addEdge(store[i][1], store[i][2], -log((double)store[i][3] - limit) );
+			}
+		}
+		else{
+			addEdge(store[i][1], store[i][2], log((double)store[i][3] + limit));
+		}
+	}
+	for(int i = 0;i<=n;i++){
+		addEdge(0, i, 0);
+	}
+	for(int i = 1;i<=n;i++){
+		if(known[i] != 0){
+			int u = i, w = known[i];
+			addEdge(n+1, u, log(w));
+			addEdge(u, n+1, -log(w));
+		}
+	} 
+	distance[0] = 0;
+	que[r] = 0;
+	r = (r + 1) % maxq;
+	enter[0] = true;
+	while(l != r){
+		int u = que[l];
+		l = (l + 1) % maxq;
+		enter[u] = false;
+		for (int ei = head[u]; ei > 0; ei = nxt[ei]){
+			int v = to[ei];
+			double w = weight[ei];
+			if (distance[v] > distance[u] + w){
+				distance[v] = distance[u] + w;
+				if (!enter[v]){
+					que[r] = v;
+					r = (r + 1) % maxq;
+					enter[v] = true;
+					if (++updatecnt[v] >= n + 2){
+						return false;
+					}
+				}
+			}
+		}
+	}
+	return true;
+} 
+int main(){
+	cin >> n >>s >> t;
+	
+	vector<double> distance(n+2);
+	double left = 0, right = pow(10, 10), m, ans = -1;
+	for(int i = 0;i<s;i++){
+		cin >> store[i][0] >> store[i][1] >>store[i][2] >> store[i][3];
+	}
+	for (int i = 0;i<t;i++){
+		int u, w;
+		cin >> u >> w;
+		known[u] = w;
+	}
+	if(check(0, distance)){
+		cout << -1;
+		return 0;
+	}
+	while(right - left >= 1e-7){
+		m = left + (right - left) / 2;
+		if(check(m, distance)){
+			ans = m;
+			right = m - 1e-7;
+		}
+		else{
+			left = m + 1e-7;
+		}
+	}
+	printf("%.6lf", ans); //待会考虑-1 
+} 
+```

@@ -81,7 +81,7 @@
     "summary": "",
     "status": "published",
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-28",
     "nodeIds": [],
     "tags": [
       "算法",
@@ -394,5 +394,23 @@
       "SPFA"
     ],
     "file": "content/p1250-plant-trees.zh.md"
+  },
+  {
+    "slug": "max-flow",
+    "translationKey": "max-flow",
+    "locale": "zh-CN",
+    "title": "网络最大流",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-28",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "左程云",
+      "学习笔记",
+      "网络流",
+      "最大流"
+    ],
+    "file": "content/zuoshen/max-flow.zh.md"
   }
 ]

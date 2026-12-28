@@ -412,5 +412,57 @@
       "最大流"
     ],
     "file": "content/zuoshen/max-flow.zh.md"
+  },
+  {
+    "slug": "p2756-pilot-pairing",
+    "translationKey": "p2756-pilot-pairing",
+    "locale": "zh-CN",
+    "title": "P2756 飞行员配对方案问题",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-28",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "网络流",
+      "最大流",
+      "二分图匹配"
+    ],
+    "file": "content/p2756-pilot-pairing.zh.md"
+  },
+  {
+    "slug": "p1825-corn-maze",
+    "translationKey": "p1825-corn-maze",
+    "locale": "zh-CN",
+    "title": "P1825 [USACO11OPEN] Corn Maze S",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-28",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "BFS",
+      "最短路径"
+    ],
+    "file": "content/p1825-corn-maze.zh.md"
+  },
+  {
+    "slug": "p2895-meteor-shower",
+    "translationKey": "p2895-meteor-shower",
+    "locale": "zh-CN",
+    "title": "P2895 [USACO08FEB] Meteor Shower S",
+    "summary": "",
+    "status": "published",
+    "publishedAt": "2026-12-28",
+    "nodeIds": [],
+    "tags": [
+      "算法",
+      "算法实验",
+      "BFS",
+      "最短路径"
+    ],
+    "file": "content/p2895-meteor-shower.zh.md"
   }
 ]
